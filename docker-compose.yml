@@ -4,7 +4,7 @@ networks:
 
 services:
   postgres_infra:
-    image: postgres:16
+    image: postgres:18.1-alpine3.23
     container_name: infra_postgres
     restart: unless-stopped
     env_file: .env
@@ -24,8 +24,8 @@ services:
     networks:
       - infra_net
 
-  pgadmin:
-    image: dpage/pgadmin4:latest
+  pgadmin_infra:
+    image: dpage/pgadmin4:9.11.0
     container_name: infra_pgadmin
     restart: unless-stopped
     env_file: .env
@@ -43,8 +43,8 @@ services:
     networks:
       - infra_net
 
-  minio:
-    image: minio/minio:latest
+  minio_infra:
+    image: minio/minio:RELEASE.2025-09-07T16-13-09Z-cpuv1
     container_name: infra_minio
     restart: unless-stopped
     env_file: .env
